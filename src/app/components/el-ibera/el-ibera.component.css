@@ -1,0 +1,188 @@
+:host {
+  display: block;
+}
+
+.ibera {
+  padding: clamp(3.5rem, 7vw, 6.5rem) 0;
+  background: #f9f8f6;
+  color: #3d4529;
+  border-top: 1px solid rgba(61, 69, 41, 0.12);
+}
+
+.ibera-inner {
+  width: min(1240px, calc(100% - 2.5rem));
+  margin: 0 auto;
+}
+
+.ibera-head {
+  max-width: 46rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ibera-kicker {
+  margin: 0 0 clamp(0.9rem, 1.6vw, 1.2rem);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: #6f7a48;
+}
+
+.ibera-title {
+  margin: 0;
+  font-family: 'Piazzolla', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(2rem, 3.4vw, 3.2rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #3d4529;
+  text-wrap: balance;
+}
+
+.ibera-lead {
+  max-width: 54ch;
+  margin: clamp(0.9rem, 1.6vw, 1.3rem) auto 0;
+  font-size: clamp(1rem, 0.4vw + 0.95rem, 1.12rem);
+  line-height: 1.7;
+  color: #4a4f3b;
+}
+
+.ibera-block {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.ibera-subhead {
+  margin: 0 0 clamp(1.2rem, 2.4vw, 1.8rem);
+  font-family: 'Piazzolla', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  letter-spacing: -0.01em;
+  color: #3d4529;
+}
+
+.ibera-postcards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2.5vw, 2rem);
+  align-items: start;
+}
+
+.ibera-town {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2.5vw, 2rem);
+  align-items: start;
+}
+
+.ibera-photo {
+  margin: 0;
+}
+
+.ibera-photo picture,
+.ibera-photo img {
+  display: block;
+  width: 100%;
+}
+
+.ibera-photo img {
+  aspect-ratio: 1199 / 1312;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 24px 48px -30px rgba(42, 46, 34, 0.4);
+}
+
+.ibera-photo--wide img {
+  aspect-ratio: 1448 / 1086;
+}
+
+.ibera-activity {
+  margin: clamp(0.9rem, 1.6vw, 1.2rem) 0 0;
+  font-size: clamp(0.97rem, 0.3vw + 0.92rem, 1.06rem);
+  line-height: 1.65;
+  color: #4a4f3b;
+}
+
+.ibera-activity + .ibera-activity {
+  margin-top: 0.7rem;
+}
+
+.ibera-activity strong {
+  font-weight: 600;
+  color: #3d4529;
+}
+
+.ibera-starline {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.8rem 0 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #9a774f;
+}
+
+.ibera-star-icon {
+  width: 15px;
+  height: 15px;
+  color: #c6aa36;
+}
+
+.ibera-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #6f7a48;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.25s ease;
+}
+
+.ibera-map-link:hover {
+  color: #3d4529;
+}
+
+.ibera-map-link:focus-visible {
+  outline: 2px solid #6f7a48;
+  outline-offset: 3px;
+}
+
+.ibera-pin-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-ready .ibera-card.reveal,
+.reveal-ready .ibera-town-card.reveal {
+  transition-delay: 0.1s;
+}
+
+.reveal-ready.is-visible .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 1023px) {
+  .ibera-postcards,
+  .ibera-town {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

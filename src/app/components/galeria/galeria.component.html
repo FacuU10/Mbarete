@@ -1,0 +1,150 @@
+<section id="galeria" class="galeria" aria-labelledby="galeria-title">
+  <div class="galeria-inner">
+    <header class="galeria-head">
+      <p class="galeria-kicker reveal">GALERÍA</p>
+      <h2 id="galeria-title" class="galeria-title reveal">Un poquito de Mbareté.</h2>
+      <p class="galeria-lead reveal">Rincones, paisajes y momentos de nuestra posada.</p>
+    </header>
+
+    <div class="album" role="list">
+      @for (p of album; track p.id; let i = $index) {
+        <button
+          type="button"
+          class="album-print reveal"
+          role="listitem"
+          [attr.aria-label]="'Ver foto: ' + p.alt"
+          (click)="open(i, $event)"
+        >
+          <span class="album-frame">
+            <img
+              [src]="p.src"
+              [srcset]="p.srcset"
+              [attr.sizes]="albumSizes"
+              [width]="p.width"
+              [height]="p.height"
+              [alt]="p.alt"
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
+        </button>
+      }
+    </div>
+
+    <div class="m-book reveal" [class.is-open]="albumOpen()" (keydown)="onAlbumKeydown($event)">
+      <button #coverBtn type="button" class="m-cover" aria-label="Abrir álbum" (click)="openAlbum()">
+        <span class="m-spine" aria-hidden="true"></span>
+        <span class="m-edges" aria-hidden="true"></span>
+        <span class="m-frame" aria-hidden="true"></span>
+        <span class="m-cover-body">
+          <img class="m-logo" src="assets/logo-mbarete.svg" alt="Posada Mbareté" width="550" height="234" />
+          <span class="m-shot">
+            <img
+              src="assets/galeria/fachada-flores-640.webp"
+              width="1280"
+              height="853"
+              alt="Fachada rosada de la posada enmarcada por flores amarillas"
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
+          <span class="m-cover-title">Nuestra posada</span>
+          <span class="m-cover-place">Esteros del Iberá</span>
+        </span>
+      </button>
+      <div
+        class="m-pages"
+        #pagesEl
+        tabindex="-1"
+        (touchstart)="onTouchStart($event)"
+        (touchend)="onAlbumTouchEnd($event)"
+      >
+        <div class="m-page-face">
+          @for (p of albumPages(); track p.id) {
+            <img
+              [src]="p.src"
+              [srcset]="p.srcset"
+              [attr.sizes]="viewerSizes"
+              [width]="p.width"
+              [height]="p.height"
+              [alt]="p.alt"
+              loading="lazy"
+              decoding="async"
+              [class.turn-next]="turnDir() === 'next'"
+              [class.turn-prev]="turnDir() === 'prev'"
+              (animationend)="turnDir.set('')"
+            />
+          }
+        </div>
+        <span class="m-folio" aria-hidden="true">{{ page() + 1 }}</span>
+        <button type="button" class="m-btn m-zoom" aria-label="Ampliar foto" (click)="open(page(), $event)">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6" />
+          </svg>
+        </button>
+        <button type="button" class="m-btn m-close" (click)="closeAlbum()">
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+          <span class="m-close-label">Cerrar álbum</span>
+        </button>
+        <div class="m-nav">
+          <button type="button" class="m-btn" aria-label="Foto anterior" (click)="goPage('prev')">&#10094;</button>
+          <p class="m-counter" aria-live="polite">{{ page() + 1 }} / {{ photos.length }}</p>
+          <button type="button" class="m-btn" aria-label="Foto siguiente" (click)="goPage('next')">&#10095;</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="m-hint reveal">Tocá la tapa para abrir</p>
+
+    <div class="galeria-cta reveal">
+      <button type="button" class="btn btn-primary" (click)="onCtaClick($event)">Ver álbum completo</button>
+    </div>
+  </div>
+
+  <dialog
+    #viewer
+    class="album-viewer"
+    (close)="onDialogClose()"
+    (click)="onBackdropClick($event)"
+    (keydown)="onKeydown($event)"
+    (touchstart)="onTouchStart($event)"
+    (touchend)="onTouchEnd($event)"
+  >
+    @if (current(); as p) {
+      <img
+        class="viewer-img"
+        [src]="p.src"
+        [srcset]="p.srcset"
+        [attr.sizes]="viewerSizes"
+        [width]="p.width"
+        [height]="p.height"
+        [alt]="p.alt"
+      />
+      <button type="button" class="viewer-btn viewer-close" aria-label="Cerrar visor" (click)="close()">&times;</button>
+      <button type="button" class="viewer-btn viewer-prev" aria-label="Foto anterior" (click)="prev()">&#10094;</button>
+      <button type="button" class="viewer-btn viewer-next" aria-label="Foto siguiente" (click)="next()">&#10095;</button>
+      <p class="viewer-counter" aria-live="polite">{{ index() + 1 }} / {{ photos.length }}</p>
+    }
+  </dialog>
+</section>

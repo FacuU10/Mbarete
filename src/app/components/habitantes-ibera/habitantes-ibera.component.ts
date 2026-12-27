@@ -17,18 +17,20 @@ import { JaguarWalkerComponent } from '../jaguar-walker/jaguar-walker.component'
         </div>
 
         <!-- Jaguar Walk Zone -->
-        <div class="jaguar-walk-zone relative w-full h-[300px] md:h-[450px] mb-16 border-b border-[#6F7A48]/20 overflow-hidden transition-opacity duration-1000 shadow-[inset_0_-20px_40px_rgba(111,122,72,0.05)]"
-             [class.opacity-0]="!isVisible"
-             style="background-color: #000; overflow-x: clip;">
-          
-          <!-- Capa media: Yaguareté a pantalla completa -->
-          <app-jaguar-walker #jaguar></app-jaguar-walker>
-          
-          <!-- Viñeta oscura a los costados para profundidad -->
-          <div class="absolute inset-0 z-10 pointer-events-none opacity-40"
-               style="background: linear-gradient(90deg, rgba(0,0,0,0.1) 0%, transparent 15%, transparent 85%, rgba(0,0,0,0.1) 100%);">
+        @if (showJaguarWalk) {
+          <div class="jaguar-walk-zone relative w-full h-[300px] md:h-[450px] mb-16 border-b border-[#6F7A48]/20 overflow-hidden transition-opacity duration-1000 shadow-[inset_0_-20px_40px_rgba(111,122,72,0.05)]"
+               [class.opacity-0]="!isVisible"
+               style="background-color: #000; overflow-x: clip;">
+
+            <!-- Capa media: Yaguareté a pantalla completa -->
+            <app-jaguar-walker #jaguar></app-jaguar-walker>
+
+            <!-- Viñeta oscura a los costados para profundidad -->
+            <div class="absolute inset-0 z-10 pointer-events-none opacity-40"
+                 style="background: linear-gradient(90deg, rgba(0,0,0,0.1) 0%, transparent 15%, transparent 85%, rgba(0,0,0,0.1) 100%);">
+            </div>
           </div>
-        </div>
+        }
 
         <!-- Content Grid (Organic) -->
         <div class="space-y-32">
@@ -113,6 +115,7 @@ export class HabitantesIberaComponent implements AfterViewInit, OnDestroy {
   @ViewChild('jaguar') jaguarComponent!: JaguarWalkerComponent;
   
   isVisible = false;
+  readonly showJaguarWalk = false;
   private observer: IntersectionObserver | null = null;
   private hasJaguarPlayed = false;
   private timeoutId: any;
@@ -136,7 +139,7 @@ export class HabitantesIberaComponent implements AfterViewInit, OnDestroy {
             });
 
             // 2. Disparar caminata de Yaguareté
-            if (!this.hasJaguarPlayed) {
+            if (this.showJaguarWalk && !this.hasJaguarPlayed) {
               this.hasJaguarPlayed = true;
               
               // Esperar ~1000ms para crear expectativa

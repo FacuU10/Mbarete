@@ -1,0 +1,268 @@
+:host {
+  display: block;
+}
+
+.exp {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2.2rem, 3.6vw, 3.4rem) 0;
+  background: #3d4529;
+  color: #f9f8f6;
+}
+
+.exp-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: background-color 0.8s ease;
+}
+
+.exp-inner {
+  position: relative;
+  width: min(1240px, calc(100% - 2.5rem));
+  margin: 0 auto;
+}
+
+.exp-head {
+  max-width: min(900px, 100%);
+  margin: 0 auto clamp(0.9rem, 2vw, 1.4rem);
+  text-align: center;
+}
+
+.exp-kicker {
+  margin: 0;
+  color: #c6aa36;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.exp-title {
+  max-width: 34ch;
+  margin: 0.7rem auto 0;
+  font-family: 'Piazzolla', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.exp-lead {
+  max-width: 54ch;
+  margin: 0.6rem auto 0;
+  font-size: clamp(1rem, 0.4vw + 0.95rem, 1.12rem);
+  line-height: 1.7;
+  color: rgba(249, 248, 246, 0.82);
+}
+
+.exp-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(249, 248, 246, 0.16);
+}
+
+.exp-tab {
+  --accent: #c6aa36;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 0.25rem;
+  border: 0;
+  background: none;
+  color: rgba(249, 248, 246, 0.62);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.exp-tab:hover {
+  color: #f9f8f6;
+}
+
+.exp-tab.is-active {
+  color: var(--accent);
+}
+
+.exp-tab-label {
+  max-width: 17ch;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.exp-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.exp-stage {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1.4rem, 3.5vw, 3rem);
+}
+
+.exp-media {
+  position: relative;
+  flex: 0 0 auto;
+  height: min(580px, calc(860px / var(--ratio, 1.5)));
+  aspect-ratio: var(--ratio, 1.5);
+  overflow: hidden;
+  margin: 0;
+  background: #3d4529;
+}
+
+.exp-shot {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+}
+
+.exp-shot.is-active {
+  opacity: 1;
+}
+
+.exp-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.exp-copy {
+  display: flex;
+  flex: 0 1 460px;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.exp-copy-inner {
+  --accent: #c6aa36;
+  animation: exp-in 0.55s ease both;
+}
+
+.exp-mtitle {
+  max-width: 22ch;
+  margin: 0;
+  font-family: 'Piazzolla', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+  line-height: 1.12;
+  color: #f9f8f6;
+}
+
+.exp-mtitle--solo {
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  line-height: 1.25;
+}
+
+.exp-text {
+  max-width: 38ch;
+  margin: 0.7rem 0 0;
+  font-size: clamp(0.98rem, 0.3vw + 0.92rem, 1.08rem);
+  line-height: 1.7;
+  color: rgba(249, 248, 246, 0.86);
+}
+
+.exp-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: clamp(1.6rem, 3vw, 2.4rem);
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(249, 248, 246, 0.16);
+}
+
+.exp-cta-q {
+  margin: 0;
+  font-family: 'Piazzolla', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+}
+
+.exp-cta-btn {
+  display: inline-flex;
+  padding: 0.85rem 1.7rem;
+  border: 1px solid #c6aa36;
+  border-radius: 2px;
+  color: #f9f8f6;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.exp-cta-btn:hover {
+  background: #c6aa36;
+  color: #2a2e22;
+}
+
+.exp-tab:focus-visible,
+.exp-cta-btn:focus-visible {
+  outline: 2px solid #c6aa36;
+  outline-offset: 3px;
+}
+
+@keyframes exp-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (max-width: 900px) {
+  .exp-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 0.4rem;
+  }
+
+  .exp-stage {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.1rem;
+  }
+
+  .exp-media {
+    height: clamp(250px, 66vw, 360px);
+    aspect-ratio: auto;
+    width: 100%;
+  }
+
+  .exp-copy {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+
+  .exp-mtitle,
+  .exp-mtitle--solo {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-shot,
+  .exp-glow,
+  .exp-tab,
+  .exp-cta-btn {
+    transition: none;
+  }
+
+  .exp-copy-inner {
+    animation: none;
+  }
+}

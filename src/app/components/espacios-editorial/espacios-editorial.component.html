@@ -1,0 +1,134 @@
+<section id="espacios" class="espacios">
+  <div class="espacios-inner">
+    <header class="espacios-head">
+      <div class="espacios-eyebrow">
+        <p class="espacios-kicker">Nuestros espacios</p>
+        <img
+          class="espacios-mono"
+          src="assets/identidad/monograma-mb.png"
+          alt=""
+          aria-hidden="true"
+          width="240"
+          height="147"
+        />
+      </div>
+      <h2 class="espacios-title">Como en casa, pero en los Esteros.</h2>
+      <p class="espacios-text">
+        Acá las mañanas empiezan con el canto de los pájaros, unos mates y toda la tranquilidad de
+        la Posada.
+      </p>
+    </header>
+
+    <figure class="espacios-panorama">
+      <picture>
+        <source
+          type="image/webp"
+          srcset="
+            assets/espacios/espacios-panorama-960.webp 960w,
+            assets/espacios/espacios-panorama-1440.webp 1440w,
+            assets/espacios/espacios-panorama-2000.webp 2000w,
+            assets/espacios/espacios-panorama-2560.webp 2560w
+          "
+          sizes="(min-width: 1300px) 1240px, 100vw"
+        />
+        <img
+          src="assets/espacios/espacios-panorama-2000.jpg"
+          alt="Panorámica de una habitación de Posada Mbarete con ventanal hacia el monte"
+          width="2000"
+          height="660"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+      <p class="espacios-sound">Escuchá cómo amanece en Mbareté</p>
+    </figure>
+
+    <h3 class="espacios-subtitle">Conocé nuestras habitaciones</h3>
+
+    <div
+      class="galeria"
+      role="group"
+      aria-roledescription="galería"
+      aria-label="Fotografías de los espacios de Posada Mbarete"
+      tabindex="0"
+      (keydown.arrowleft)="prev()"
+      (keydown.arrowright)="next()"
+      (keydown.home)="go(0)"
+      (keydown.end)="go(slides.length - 1)"
+      (touchstart)="onTouchStart($event)"
+      (touchend)="onTouchEnd($event)"
+    >
+      <div class="galeria-stage">
+        @for (slide of slides; track slide.id; let i = $index) {
+          <figure
+            class="galeria-slide"
+            [class.is-active]="i === activeIndex()"
+            [attr.aria-hidden]="i !== activeIndex()"
+          >
+            <picture>
+              <source
+                type="image/webp"
+                [attr.srcset]="slide.srcset"
+                sizes="(min-width: 1080px) 1040px, 100vw"
+              />
+              <img
+                [src]="slide.jpg"
+                [alt]="slide.alt"
+                [attr.width]="slide.width"
+                [attr.height]="slide.height"
+                [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+                decoding="async"
+              />
+            </picture>
+          </figure>
+        }
+
+        <button
+          type="button"
+          class="galeria-arrow galeria-arrow--prev"
+          (click)="prev()"
+          aria-label="Fotografía anterior"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.4"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="galeria-arrow galeria-arrow--next"
+          (click)="next()"
+          aria-label="Fotografía siguiente"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.4"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <p class="galeria-counter" aria-live="polite">
+          {{ counterCurrent() }} <span>/</span> {{ counterTotal() }}
+        </p>
+      </div>
+
+      <div class="galeria-thumbs" role="group" aria-label="Seleccionar fotografía">
+        @for (slide of slides; track slide.id; let i = $index) {
+          <button
+            type="button"
+            class="galeria-thumb"
+            [class.is-active]="i === activeIndex()"
+            [attr.aria-pressed]="i === activeIndex()"
+            [attr.aria-label]="slide.thumbLabel"
+            (click)="go(i)"
+          >
+            <img [src]="slide.thumb" alt="" width="360" height="270" loading="lazy" decoding="async" />
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="espacios-cta">
+      <a class="espacios-cta-link" href="#contacto">Consultá por tu estadía</a>
+    </div>
+  </div>
+</section>

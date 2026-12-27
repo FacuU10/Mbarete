@@ -1,0 +1,225 @@
+:host {
+  display: contents;
+}
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  height: var(--mb-header-h);
+  padding: 0 clamp(1.25rem, 3.5vw, 2.75rem);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.site-header.is-scrolled {
+  background: rgba(28, 31, 23, 0.84);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+  border-bottom-color: rgba(249, 248, 246, 0.14);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.nav-brand {
+  display: inline-flex;
+  margin-right: auto;
+}
+
+.nav-logo {
+  height: clamp(49px, 4.7vw, 68px);
+  width: auto;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 1.8vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-menu a {
+  position: relative;
+  padding: 0.35rem 0;
+  text-decoration: none;
+  font-family: 'Piazzolla', Georgia, serif;
+  font-size: 0.95rem;
+  color: rgba(249, 248, 246, 0.82);
+}
+
+.nav-menu a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.nav-menu a:hover,
+.nav-menu a:focus-visible {
+  color: #F9F8F6;
+}
+
+.nav-menu a:hover::after,
+.nav-menu a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.nav-cta {
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  padding: 0.6rem 1.15rem;
+  font-family: 'Piazzolla', Georgia, serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: #F9F8F6;
+  color: #3D4529;
+}
+
+.nav-cta:hover {
+  background: #fff;
+}
+
+.nav-toggle {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #F9F8F6;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.nav-toggle span:first-child {
+  top: 19px;
+}
+
+.nav-toggle span:last-child {
+  top: 25px;
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  padding: 0 clamp(1.5rem, 6vw, 2.5rem) 2rem;
+  overflow-y: auto;
+  background: #1E2119;
+  color: #F9F8F6;
+}
+
+.mobile-menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  height: var(--mb-header-h);
+}
+
+.mobile-menu-brand {
+  font-family: 'Piazzolla', Georgia, serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+
+.mobile-menu-close {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #F9F8F6;
+  cursor: pointer;
+}
+
+.mobile-menu-close span {
+  position: absolute;
+  top: 21px;
+  left: 11px;
+  right: 11px;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.mobile-menu-close span:first-child {
+  transform: rotate(45deg);
+}
+
+.mobile-menu-close span:last-child {
+  transform: rotate(-45deg);
+}
+
+.mobile-menu-nav {
+  display: flex;
+  flex-direction: column;
+  margin: 1rem 0 0;
+}
+
+.mobile-menu-nav a {
+  padding: 0.7rem 0;
+  text-decoration: none;
+  color: #F9F8F6;
+  font-family: 'Piazzolla', Georgia, serif;
+  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  font-weight: 300;
+  border-bottom: 1px solid rgba(249, 248, 246, 0.1);
+}
+
+.mobile-menu-cta {
+  margin-top: 2rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.9rem 1.7rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: 'Piazzolla', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  background: #F9F8F6;
+  color: #3D4529;
+}
+
+@media (max-width: 1023px) {
+  .nav-menu,
+  .nav-cta {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+}

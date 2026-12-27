@@ -1,0 +1,50 @@
+<header class="site-header" [class.is-scrolled]="scrolled()">
+  <nav class="site-nav" aria-label="Navegación principal">
+    <a class="nav-brand" href="#top" aria-label="Posada Mbarete, ir al inicio">
+      <img class="nav-logo" src="assets/logo-mbarete-inverso.svg" alt="Posada Mbarete" width="550" height="234" />
+    </a>
+
+    <ul class="nav-menu">
+      <li><a href="#esencia">La posada</a></li>
+      <li><a href="#alojamiento">Alojamiento</a></li>
+      <li><a href="#experiencias">Experiencias</a></li>
+      <li><a href="#ibera">Los Esteros</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+
+    <button type="button" class="nav-cta" (click)="consultar.emit()">Consultar</button>
+
+    <button #navToggle type="button" class="nav-toggle"
+            [attr.aria-expanded]="menuOpen()"
+            [attr.aria-label]="menuOpen() ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'"
+            aria-controls="mobile-menu"
+            (click)="toggleMenu()">
+      <span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+@if (menuOpen()) {
+  <div #menuPanel id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+    <div class="mobile-menu-top">
+      <span class="mobile-menu-brand">Posada Mbarete</span>
+      <button type="button" class="mobile-menu-close" aria-label="Cerrar menú" (click)="closeMenu()">
+        <span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-menu-nav" aria-label="Navegación principal móvil">
+      <a href="#esencia" (click)="closeMenu(false)">La posada</a>
+      <a href="#alojamiento" (click)="closeMenu(false)">Alojamiento</a>
+      <a href="#experiencias" (click)="closeMenu(false)">Experiencias</a>
+      <a href="#ibera" (click)="closeMenu(false)">Los Esteros</a>
+      <a href="#galeria" (click)="closeMenu(false)">Galería</a>
+      <a href="#contacto" (click)="closeMenu(false)">Contacto</a>
+    </nav>
+
+    <button type="button" class="mobile-menu-cta" (click)="onConsultar()">
+      Consultar disponibilidad
+    </button>
+  </div>
+}
