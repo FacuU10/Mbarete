@@ -1,0 +1,161 @@
+<section id="vecinos" class="vecinos" aria-labelledby="vecinos-title">
+  <div class="vecinos-stage">
+    <video
+      class="vecinos-walker"
+      data-src="assets/vecinos/yaguarete-walk.webm"
+      poster="assets/vecinos/yaguarete-poster.webp"
+      width="640"
+      height="269"
+      muted
+      playsinline
+      preload="none"
+      disablepictureinpicture
+      aria-hidden="true"
+    ></video>
+    <img class="vecinos-walker" src="assets/vecinos/yaguarete-walk.webp" alt="" width="640" height="269" loading="lazy" decoding="async" aria-hidden="true" />
+    <img class="vecinos-poster" src="assets/vecinos/yaguarete-poster.webp" alt="" width="640" height="269" aria-hidden="true" />
+    <button class="vecinos-pause" type="button" aria-pressed="false" (click)="onToggle()">Pausar</button>
+  </div>
+
+  <div class="vecinos-inner">
+    <header class="vecinos-head reveal">
+      <p class="vecinos-kicker">NUESTROS VECINOS</p>
+      <h2 class="vecinos-title" id="vecinos-title">Acá, la naturaleza es la dueña de casa.</h2>
+      <p class="vecinos-lead">Conocé algunas de las especies que hacen del Iberá un lugar único.</p>
+    </header>
+
+    <div class="vecinos-grid">
+      <article class="vecinos-species reveal">
+        <figure class="vecinos-photo">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="assets/vecinos/vecinos-carpincho-480.webp 480w, assets/vecinos/vecinos-carpincho-800.webp 800w"
+              sizes="(min-width: 901px) 33vw, 45vw"
+            />
+            <img
+              src="assets/vecinos/vecinos-carpincho-800.webp"
+              alt="Carpincho adulto con crías junto al agua entre vegetación"
+              width="800"
+              height="533"
+              loading="lazy"
+              decoding="async"
+              style="object-position: center bottom"
+            />
+          </picture>
+        </figure>
+        <p class="vecinos-caption"><strong>Carpincho</strong> — El roedor más grande del mundo.</p>
+      </article>
+
+      <article class="vecinos-species reveal">
+        <figure class="vecinos-photo">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="assets/vecinos/vecinos-yacare-480.webp 480w, assets/vecinos/vecinos-yacare-800.webp 800w"
+              sizes="(min-width: 901px) 33vw, 45vw"
+            />
+            <img
+              src="assets/vecinos/vecinos-yacare-800.webp"
+              alt="Yacaré tomando el sol sobre el pasto frente a una laguna"
+              width="800"
+              height="533"
+              loading="lazy"
+              decoding="async"
+              style="object-position: center 75%"
+            />
+          </picture>
+        </figure>
+        <p class="vecinos-caption"><strong>Yacaré</strong> — Un clásico de nuestras lagunas.</p>
+      </article>
+
+      <article class="vecinos-species reveal">
+        <figure class="vecinos-photo">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="assets/vecinos/vecinos-ciervo-480.webp 480w, assets/vecinos/vecinos-ciervo-800.webp 800w"
+              sizes="(min-width: 901px) 33vw, 45vw"
+            />
+            <img
+              src="assets/vecinos/vecinos-ciervo-800.webp"
+              alt="Ciervos de los pantanos en un bañado a orillas del agua"
+              width="800"
+              height="566"
+              loading="lazy"
+              decoding="async"
+              style="object-position: center 75%"
+            />
+          </picture>
+        </figure>
+        <p class="vecinos-caption"><strong>Ciervo de los pantanos</strong> — El ciervo más grande de Sudamérica.</p>
+      </article>
+
+      <article class="vecinos-species reveal">
+        <figure class="vecinos-photo">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="assets/vecinos/vecinos-yetapa-480.webp 480w, assets/vecinos/vecinos-yetapa-800.webp 800w"
+              sizes="(min-width: 901px) 33vw, 45vw"
+            />
+            <img
+              src="assets/vecinos/vecinos-yetapa-800.webp"
+              alt="Yetapá de collar posado en una rama con su larga cola"
+              width="800"
+              height="624"
+              loading="lazy"
+              decoding="async"
+              style="object-position: center center"
+            />
+          </picture>
+        </figure>
+        <p class="vecinos-caption"><strong>Yetapá de collar</strong> — Una joya de nuestros pastizales.</p>
+      </article>
+
+      <article class="vecinos-species reveal">
+        <figure class="vecinos-photo">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="assets/vecinos/vecinos-guacamayo-480.webp 480w, assets/vecinos/vecinos-guacamayo-800.webp 800w"
+              sizes="(min-width: 901px) 33vw, 45vw"
+            />
+            <img
+              src="assets/vecinos/vecinos-guacamayo-800.webp"
+              alt="Guacamayo rojo en vuelo con las alas abiertas sobre el monte"
+              width="800"
+              height="533"
+              loading="lazy"
+              decoding="async"
+              style="object-position: center 45%"
+            />
+          </picture>
+        </figure>
+        <p class="vecinos-caption"><strong>Guacamayo rojo</strong> — Un regreso lleno de color.</p>
+      </article>
+
+      <article class="vecinos-species reveal">
+        <figure class="vecinos-photo">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="assets/vecinos/vecinos-yaguarete-480.webp 480w, assets/vecinos/vecinos-yaguarete-800.webp 800w"
+              sizes="(min-width: 901px) 33vw, 45vw"
+            />
+            <img
+              src="assets/vecinos/vecinos-yaguarete-800.webp"
+              alt="Yaguareté de pie en la selva entre árboles y pastizal"
+              width="800"
+              height="458"
+              loading="lazy"
+              decoding="async"
+              style="object-position: center center"
+            />
+          </picture>
+        </figure>
+        <p class="vecinos-caption"><strong>Yaguareté</strong> — El gran felino que volvió al Iberá.</p>
+      </article>
+    </div>
+  </div>
+</section>

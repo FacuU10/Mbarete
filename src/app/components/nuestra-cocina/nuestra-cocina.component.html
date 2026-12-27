@@ -1,0 +1,105 @@
+<section id="cocina" class="cocina">
+  <div class="cocina-inner">
+    <header class="cocina-head reveal">
+      <p class="cocina-kicker">NUESTRA COCINA</p>
+      <h2 class="cocina-title">Acá se come rico.</h2>
+      <p class="cocina-text">
+        Desde el desayuno hasta la cena, te esperamos con preparaciones caseras y el cariño que le
+        ponemos a cada plato.
+      </p>
+    </header>
+
+    <div class="cocina-strip">
+      @for (p of photos; track p.id) {
+        <figure class="cocina-shot reveal">
+          <button
+            type="button"
+            class="cocina-zoom"
+            (click)="openZoom(p, $event)"
+            [attr.aria-label]="'Ampliar foto: ' + p.alt"
+          >
+            <picture>
+              <source type="image/webp" [attr.srcset]="p.srcset" [attr.sizes]="p.sizes" />
+              <img
+                [src]="p.full"
+                [alt]="p.alt"
+                [attr.width]="p.width"
+                [attr.height]="p.height"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </button>
+        </figure>
+      }
+    </div>
+
+    <div class="cocina-info reveal">
+      <div class="cocina-info-block">
+        <svg
+          class="cocina-info-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+          <path d="M6 2v2M10 2v2M14 2v2" />
+        </svg>
+        <h3 class="cocina-info-title">Incluido en tu estadía</h3>
+        <p class="cocina-info-text">Desayuno buffet y merienda.</p>
+      </div>
+
+      <div class="cocina-info-block">
+        <svg
+          class="cocina-info-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M3 2v7a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V2" />
+          <path d="M7 2v20" />
+          <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+        </svg>
+        <h3 class="cocina-info-title">Almuerzos y cenas</h3>
+        <p class="cocina-info-text">Disponibles con costo adicional.</p>
+      </div>
+    </div>
+  </div>
+
+  <dialog
+    class="cocina-lightbox"
+    #lightbox
+    (close)="onDialogClose()"
+    (click)="onBackdropClick($event)"
+  >
+    @if (zoomed(); as p) {
+      <button
+        type="button"
+        class="cocina-lightbox-close"
+        (click)="closeZoom()"
+        aria-label="Cerrar ampliación"
+      >
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <img
+        class="cocina-lightbox-img"
+        [src]="p.full"
+        [alt]="p.alt"
+        [attr.width]="p.width"
+        [attr.height]="p.height"
+        decoding="async"
+      />
+    }
+  </dialog>
+</section>

@@ -1,0 +1,265 @@
+:host {
+  display: block;
+}
+
+.cocina {
+  padding: clamp(3.2rem, 6vw, 5.5rem) 0;
+  background: #f9f8f6;
+  color: #3d4529;
+}
+
+.cocina-inner {
+  width: min(1240px, calc(100% - 2.5rem));
+  margin: 0 auto;
+}
+
+.cocina-head {
+  max-width: 46rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cocina-kicker {
+  margin: 0 0 clamp(0.9rem, 1.6vw, 1.2rem);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: #6f7a48;
+}
+
+.cocina-title {
+  margin: 0;
+  font-family: 'Piazzolla', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(2rem, 3.4vw, 3.2rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #3d4529;
+  text-wrap: balance;
+}
+
+.cocina-text {
+  max-width: 54ch;
+  margin: clamp(0.9rem, 1.6vw, 1.3rem) auto 0;
+  font-size: clamp(1rem, 0.4vw + 0.95rem, 1.12rem);
+  line-height: 1.7;
+  color: #4a4f3b;
+}
+
+.cocina-strip {
+  --strip-gap: clamp(0.6rem, 2vw, 1rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--strip-gap);
+  margin-top: clamp(1.8rem, 3.5vw, 2.6rem);
+}
+
+.cocina-shot {
+  margin: 0;
+  min-width: 0;
+}
+
+.cocina-shot:last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - var(--strip-gap)) / 2);
+}
+
+.cocina-zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 2px;
+  cursor: zoom-in;
+}
+
+.cocina-zoom picture,
+.cocina-zoom img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cocina-zoom img {
+  border-radius: 2px;
+  box-shadow: 0 20px 40px -28px rgba(42, 46, 34, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cocina-zoom:hover img,
+.cocina-zoom:focus-visible img {
+  transform: translateY(-3px);
+  box-shadow: 0 26px 46px -28px rgba(42, 46, 34, 0.55);
+}
+
+.cocina-zoom:focus-visible {
+  outline: 2px solid #6f7a48;
+  outline-offset: 3px;
+}
+
+.cocina-info {
+  display: flex;
+  justify-content: center;
+  gap: clamp(2rem, 6vw, 4.5rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: clamp(1.6rem, 3vw, 2.2rem);
+  border-top: 1px solid rgba(61, 69, 41, 0.16);
+}
+
+.cocina-info-block {
+  max-width: 20rem;
+  text-align: center;
+}
+
+.cocina-info-icon {
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin: 0 auto;
+  color: #6f7a48;
+}
+
+.cocina-info-title {
+  margin: 0.8rem 0 0;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(61, 69, 41, 0.18);
+  font-family: 'Piazzolla', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  letter-spacing: -0.01em;
+  color: #3d4529;
+}
+
+.cocina-info-text {
+  margin: 0.75rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #4a4f3b;
+}
+
+@media (max-width: 700px) {
+  .cocina-info {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.8rem;
+  }
+}
+
+/* El dialog solo se estiliza con [open]: sin open el UA aplica display:none
+   y cualquier display en la regla base taparía toda la página. */
+.cocina-lightbox[open] {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: rgba(34, 38, 28, 0.94);
+  color: #f9f8f6;
+}
+
+.cocina-lightbox::backdrop {
+  background: rgba(34, 38, 28, 0.72);
+}
+
+.cocina-lightbox-img {
+  max-width: 100%;
+  max-height: calc(100vh - 3rem);
+  width: auto;
+  height: auto;
+  border-radius: 2px;
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.6);
+}
+
+.cocina-lightbox-close {
+  position: absolute;
+  top: clamp(0.75rem, 2vw, 1.4rem);
+  right: clamp(0.75rem, 2vw, 1.4rem);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(249, 248, 246, 0.4);
+  border-radius: 50%;
+  background: rgba(249, 248, 246, 0.12);
+  color: #f9f8f6;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.cocina-lightbox-close:hover {
+  background: rgba(249, 248, 246, 0.26);
+}
+
+.cocina-lightbox-close:focus-visible {
+  outline: 2px solid #c6aa36;
+  outline-offset: 3px;
+}
+
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-ready .cocina-shot.reveal {
+  transition-delay: 0.1s;
+}
+
+.reveal-ready.is-visible .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (min-width: 1024px) {
+  .cocina-strip {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .cocina-shot {
+    flex: 0 0 auto;
+  }
+
+  .cocina-zoom {
+    width: auto;
+  }
+
+  .cocina-shot:last-child {
+    width: auto;
+  }
+
+  .cocina-strip .cocina-shot img {
+    height: min(353px, calc((100vw - 5.5rem) / 3.375));
+    width: auto;
+  }
+
+  .cocina-shot:nth-child(even) {
+    margin-top: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .cocina-zoom img {
+    transition: none;
+  }
+}

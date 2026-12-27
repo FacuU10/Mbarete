@@ -1,0 +1,210 @@
+<section id="huespedes" class="huesp" aria-labelledby="huesp-title">
+  <div class="huesp-inner">
+    <header class="huesp-head">
+      <p class="huesp-kicker reveal">NUESTROS HUÉSPEDES</p>
+      <h2 id="huesp-title" class="huesp-title reveal">Cada visita, una historia.</h2>
+      <p class="huesp-lead reveal">Un álbum que vamos llenando entre todos los que pasan por acá.</p>
+    </header>
+
+    <div class="huesp-grid">
+      <div class="hb-bookcol">
+        <div
+          class="hb-book reveal"
+          #bookEl
+          tabindex="-1"
+          [class.is-open]="bookOpen()"
+          (keydown)="onBookKeydown($event)"
+          (touchstart)="onBookTouchStart($event)"
+          (touchend)="onBookTouchEnd($event)"
+        >
+          <button #coverBtn type="button" class="hb-cover" aria-label="Abrir álbum" (click)="openBook()">
+            <span class="hb-spine" aria-hidden="true"></span>
+            <span class="hb-edges" aria-hidden="true"></span>
+            <span class="hb-frame" aria-hidden="true"></span>
+            <span class="hb-cover-body">
+              <img class="hb-logo" src="assets/logo-mbarete-inverso.svg" alt="Posada Mbareté" width="550" height="234" />
+              <span class="hb-shot">
+                <img
+                  src="assets/galeria/paisaje-atardecer-640.webp"
+                  width="640"
+                  height="426"
+                  alt="Campos y árboles bajo un cielo nublado al atardecer en los Esteros del Iberá"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="hb-cover-title">Recuerdos</span>
+              <span class="hb-cover-place">De quienes nos visitan</span>
+            </span>
+          </button>
+
+          <div class="hb-pages" #pagesEl tabindex="-1">
+            <div class="hb-spread">
+              <div class="hb-page" [class.is-current]="page() === 0">
+                <p class="hb-empty-main">Este álbum está esperando sus primeras historias.</p>
+                <span class="hb-folio" aria-hidden="true">1</span>
+              </div>
+              <div class="hb-page" [class.is-current]="page() === 1">
+                <button type="button" class="hb-ask" aria-haspopup="dialog" (click)="openForm($event)">
+                  <span class="hb-empty-ask">¿Nos dejás la tuya?</span>
+                  <span class="hb-sr">Compartí tu recuerdo</span>
+                </button>
+                <span class="hb-folio" aria-hidden="true">2</span>
+              </div>
+            </div>
+            <div class="hb-nav">
+              <button type="button" class="hb-btn" aria-label="Página anterior" (click)="goPage('prev')">&#10094;</button>
+              <p class="hb-counter" aria-live="polite">{{ page() + 1 }} / 2</p>
+              <button type="button" class="hb-btn" aria-label="Página siguiente" (click)="goPage('next')">&#10095;</button>
+            </div>
+            <button type="button" class="hb-btn hb-close" (click)="closeBook()">
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+              <span>Cerrar álbum</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="hb-cover-hint reveal">
+          <svg
+            class="hb-cover-hint-icon"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z" />
+          </svg>
+          <span class="hb-cover-hint-d">Hacé clic en la tapa para abrir</span>
+          <span class="hb-cover-hint-m">Tocá la tapa para abrir</span>
+        </p>
+      </div>
+
+      <div class="huesp-invite">
+        <h3 class="huesp-invite-title reveal">¿Pasaste por Mbareté?</h3>
+        <p class="huesp-invite-text reveal">Nos encantaría que dejes un pedacito de tu visita en nuestro álbum.</p>
+        <button type="button" class="btn btn-primary huesp-cta reveal" (click)="openForm($event)">Compartí tu recuerdo</button>
+      </div>
+    </div>
+  </div>
+
+  <dialog
+    #formDialog
+    class="huesp-form"
+    aria-labelledby="huesp-form-title"
+    (close)="onFormClose()"
+    (click)="onFormBackdrop($event)"
+  >
+    <form class="huesp-form-inner" (submit)="$event.preventDefault()">
+      <button type="button" class="huesp-form-close" aria-label="Cerrar formulario" (click)="closeForm()">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+      <h3 id="huesp-form-title" class="huesp-form-title">Compartí tu recuerdo</h3>
+
+      <div class="hb-field">
+        <label class="hb-label" for="hb-photo">Fotografía</label>
+        <p class="hb-hint">Desde tu cámara o tu galería</p>
+        <input
+          #fileInput
+          class="hb-file"
+          id="hb-photo"
+          type="file"
+          accept="image/*"
+          (change)="onPhotoSelected($event)"
+        />
+        @if (photoPreview(); as url) {
+          <div class="hb-preview">
+            <img [src]="url" alt="Vista previa de la fotografía seleccionada" />
+          </div>
+        }
+      </div>
+
+      <div class="hb-field">
+        <label class="hb-label" for="hb-name">Nombre <span class="hb-req" aria-hidden="true">*</span></label>
+        <input
+          #nameInput
+          class="hb-input"
+          [class.hb-invalid]="nameInvalid()"
+          id="hb-name"
+          type="text"
+          required
+          autocomplete="name"
+          [attr.aria-invalid]="nameInvalid() ? 'true' : null"
+          [attr.aria-describedby]="nameInvalid() ? 'hb-name-error' : null"
+          [value]="name()"
+          (input)="name.set(nameInput.value)"
+          (blur)="nameTouched.set(true)"
+        />
+        @if (nameInvalid()) {
+          <p class="hb-error" id="hb-name-error">Ingresá tu nombre.</p>
+        }
+      </div>
+
+      <div class="hb-field">
+        <label class="hb-label" for="hb-locality">Localidad <span class="hb-opt">(opcional)</span></label>
+        <input
+          #locInput
+          class="hb-input"
+          id="hb-locality"
+          type="text"
+          autocomplete="address-level2"
+          [value]="locality()"
+          (input)="locality.set(locInput.value)"
+        />
+      </div>
+
+      <div class="hb-field">
+        <label class="hb-label" for="hb-dedication">Dedicatoria <span class="hb-opt">(opcional)</span></label>
+        <textarea
+          #dedInput
+          class="hb-input hb-textarea"
+          id="hb-dedication"
+          rows="3"
+          maxlength="250"
+          [value]="dedication()"
+          (input)="dedication.set(dedInput.value)"
+        ></textarea>
+        <p class="hb-count">{{ dedicationCount() }} / 250</p>
+      </div>
+
+      <div class="hb-field hb-check">
+        <input class="hb-checkbox" id="hb-auth" type="checkbox" required />
+        <label for="hb-auth"
+          >Autorizo la publicación de este recuerdo en el sitio y confirmo que tengo permiso de las personas que
+          aparecen en la fotografía.</label
+        >
+      </div>
+
+      <div class="hb-actions">
+        <button type="submit" class="btn btn-primary" disabled>Compartir mi recuerdo</button>
+        <p class="hb-note">Por ahora el envío no está habilitado: estamos preparando el álbum para recibir recuerdos.</p>
+      </div>
+    </form>
+  </dialog>
+</section>

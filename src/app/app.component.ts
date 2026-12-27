@@ -1,80 +1,32 @@
 import { CommonModule } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { HabitantesIberaComponent } from './components/habitantes-ibera/habitantes-ibera.component';
-
-interface Experiencia {
-  titulo: string;
-  desc: string;
-  imagen: string;
-}
-
-interface Habitacion {
-  nombre: string;
-  descripcion: string;
-  icono: string;
-}
+import { AlojamientoDescansoComponent } from './components/alojamiento-descanso/alojamiento-descanso.component';
+import { ElIberaComponent } from './components/el-ibera/el-ibera.component';
+import { EspaciosEditorialComponent } from './components/espacios-editorial/espacios-editorial.component';
+import { ExperienciasEditorialComponent } from './components/experiencias-editorial/experiencias-editorial.component';
+import { GaleriaComponent } from './components/galeria/galeria.component';
+import { HeroComponent } from './components/hero/hero.component';
+import { HuespedesComponent } from './components/huespedes/huespedes.component';
+import { NuestraCocinaComponent } from './components/nuestra-cocina/nuestra-cocina.component';
+import { NuestraEsenciaComponent } from './components/nuestra-esencia/nuestra-esencia.component';
+import { SiteHeaderComponent } from './components/site-header/site-header.component';
+import { VecinosComponent } from './components/vecinos/vecinos.component';
 
 interface Servicio {
   titulo: string;
   detalle: string;
 }
 
-interface GaleriaItem {
-  titulo: string;
-  url: string;
-}
-
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule, HabitantesIberaComponent],
+  imports: [CommonModule, FormsModule, AlojamientoDescansoComponent, ElIberaComponent, EspaciosEditorialComponent, ExperienciasEditorialComponent, GaleriaComponent, HeroComponent, HuespedesComponent, NuestraCocinaComponent, NuestraEsenciaComponent, SiteHeaderComponent, VecinosComponent],
   templateUrl: './app.component.html',
   styleUrls: ['./app.css']
 })
 export class AppComponent {
   readonly logoUrl = 'assets/logo-verde-fondo-blanco.jpg'; 
-
-  readonly experiencias = signal<Experiencia[]>([
-    {
-      titulo: 'La esencia de Mbarete',
-      desc: 'Nuestra arquitectura tradicional de amplias galerías y cálida madera te da la bienvenida. Un refugio auténtico que respeta su entorno y te invita a desconectar desde el primer instante.',
-      imagen: 'assets/21.1.jpg'
-    },
-    {
-      titulo: 'Paisajes para contemplar',
-      desc: 'El humedal invita a detenerse. Aquí el tiempo transcurre distinto, ofreciendo el escenario perfecto para compartir una pausa, escuchar el silencio y conectar profundamente con la naturaleza correntina.',
-      imagen: 'assets/21.0.jpg'
-    },
-    {
-      titulo: 'Descanso con identidad',
-      desc: 'Habitaciones cálidas que invitan al reposo luego de un día bajo el sol. Detalles rústicos y comodidades pensadas para brindarte un descanso profundo, resguardando la auténtica identidad del lugar.',
-      imagen: 'assets/21.2.jpg'
-    },
-    {
-      titulo: 'Rincones para disfrutar',
-      desc: 'Interiores serenos donde la tranquilidad cobra protagonismo. Vitrales coloridos y grandes ventanales desdibujan el límite entre adentro y afuera, enmarcando la belleza del paisaje para disfrutarlo sin prisa.',
-      imagen: 'assets/23.jpg'
-    }
-  ]);
-
-  readonly habitaciones = signal<Habitacion[]>([
-    {
-      nombre: 'Cabaña Selva',
-      descripcion: 'Diseño cálido, natural e íntimo para descansar rodeado de árboles y tranquilidad.',
-      icono: '🌿'
-    },
-    {
-      nombre: 'Suite Iberá',
-      descripcion: 'Espacio amplio para parejas o viajeros que buscan pausa, calma y comodidad auténtica.',
-      icono: '🛏️'
-    },
-    {
-      nombre: 'Bungalow Familiar',
-      descripcion: 'Ideal para familias y grupos, con espacio para compartir y disfrutar la vida en la naturaleza.',
-      icono: '🏠'
-    }
-  ]);
 
   readonly servicios = signal<Servicio[]>([
     {
@@ -97,29 +49,6 @@ export class AppComponent {
     'Ambiente tranquilo, auténtico y rodeado de naturaleza',
     'Atención cercana, experiencia cálida y descanso sin prisas'
   ]);
-
-  currentImageIndex = signal(0);
-
-  readonly galeria = signal<GaleriaItem[]>([
-    { titulo: 'Entrada principal', url: 'assets/1.jpg' },
-    { titulo: 'Atardecer en la pileta', url: 'assets/pileta-atardecer-1.jpg' },
-    { titulo: 'Reflejos del Iberá', url: 'assets/pileta-atardecer-2.jpg' },
-    { titulo: 'Habitaciones en calma', url: 'assets/nueva-habitacion.jpg' },
-    { titulo: 'Frente de la posada', url: 'assets/galeria-7.jpg' },
-    { titulo: 'Muelle bajo las estrellas', url: 'assets/nochembarete.jpg' }
-  ]);
-
-  nextImage() {
-    this.currentImageIndex.update(i => (i + 1) % this.galeria().length);
-  }
-
-  prevImage() {
-    this.currentImageIndex.update(i => (i - 1 + this.galeria().length) % this.galeria().length);
-  }
-
-  setImage(index: number) {
-    this.currentImageIndex.set(index);
-  }
 
   enviarWhatsApp() {
     const mensaje = encodeURIComponent(

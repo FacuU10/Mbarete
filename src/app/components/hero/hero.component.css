@@ -1,0 +1,210 @@
+:host {
+  display: block;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100vh;
+  min-height: max(620px, 100svh);
+  overflow: hidden;
+  background: #22261C;
+  color: #F9F8F6;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-media picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.hero-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(20, 22, 16, 0.42) 0%, rgba(20, 22, 16, 0.12) 13%, rgba(20, 22, 16, 0) 26%),
+    linear-gradient(90deg, rgba(16, 18, 13, 0.42) 0%, rgba(16, 18, 13, 0.24) 40%, rgba(16, 18, 13, 0) 68%),
+    linear-gradient(0deg, rgba(16, 18, 13, 0.68) 0%, rgba(16, 18, 13, 0.48) 28%, rgba(16, 18, 13, 0.32) 44%, rgba(16, 18, 13, 0.12) 57%, rgba(16, 18, 13, 0) 72%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: calc(var(--mb-header-h) + 2rem) clamp(1.25rem, 3.5vw, 2.75rem) clamp(2.5rem, 7vh, 5rem);
+}
+
+.hero-kicker {
+  margin: 0 0 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-family: 'Piazzolla', Georgia, serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: rgba(249, 248, 246, 0.85);
+}
+
+.hero-title {
+  margin: 0;
+  max-width: 20ch;
+  font-family: 'Piazzolla', Georgia, serif;
+  font-weight: 250;
+  font-size: clamp(2.5rem, 6.2vw, 6rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  text-shadow: 0 2px 30px rgba(16, 18, 12, 0.35);
+}
+
+.hero-lead {
+  margin: 1.25rem 0 0;
+  max-width: 46ch;
+  font-size: clamp(1rem, 0.6vw + 0.9rem, 1.18rem);
+  line-height: 1.6;
+  color: rgba(249, 248, 246, 0.92);
+  animation: heroRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 0.12s;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: clamp(1.5rem, 3vh, 2.25rem);
+  animation: heroRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 0.22s;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0.9rem 1.7rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: 'Piazzolla', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hero-btn--primary {
+  background: #F9F8F6;
+  color: #3D4529;
+}
+
+.hero-btn--primary:hover {
+  background: #fff;
+}
+
+.hero-btn--ghost {
+  background: transparent;
+  color: #F9F8F6;
+  border-color: rgba(249, 248, 246, 0.45);
+}
+
+.hero-btn--ghost:hover {
+  background: rgba(249, 248, 246, 0.12);
+  border-color: rgba(249, 248, 246, 0.8);
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    display: block;
+    min-height: 0;
+    background: #3d4529;
+  }
+
+  .hero-media {
+    position: relative;
+  }
+
+  .hero-media picture {
+    position: static;
+  }
+
+  .hero-image {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-scrim {
+    background:
+      linear-gradient(180deg, rgba(20, 22, 16, 0.3) 0%, rgba(20, 22, 16, 0) 16%),
+      linear-gradient(180deg, rgba(61, 69, 41, 0) 52%, rgba(61, 69, 41, 0.55) 82%, #3d4529 100%);
+  }
+
+  .hero-content {
+    padding-top: clamp(1.5rem, 6vw, 2.4rem);
+    padding-bottom: clamp(2.5rem, 10vw, 4rem);
+  }
+}
+
+@media (max-width: 700px) {
+  .hero-kicker {
+    display: inline-block;
+    padding: 0.4rem 0.7rem;
+    margin-left: -0.7rem;
+    border: 1px solid rgba(249, 248, 246, 0.18);
+    border-radius: 999px;
+    background: rgba(20, 22, 16, 0.66);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    letter-spacing: 0.14em;
+    font-size: 0.68rem;
+    color: #F9F8F6;
+  }
+
+  .hero-title {
+    max-width: 100%;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-lead,
+  .hero-actions {
+    animation: none;
+  }
+}

@@ -1,0 +1,33 @@
+<section class="hero" id="top">
+  <div class="hero-media">
+    <picture>
+      <source media="(max-width: 1023px)" type="image/webp"
+              srcset="assets/hero/hero-828.webp 828w, assets/hero/hero-1280.webp 1280w"
+              sizes="100vw">
+      <source media="(min-width: 1024px)" type="image/webp"
+              srcset="assets/hero/hero-1280.webp 1280w, assets/hero/hero-1920.webp 1920w, assets/hero/hero-2560.webp 2560w"
+              sizes="100vw">
+      <source media="(min-width: 1024px)" type="image/jpeg"
+              srcset="assets/hero/hero-1920.jpg 1920w"
+              sizes="100vw">
+      <img class="hero-image" src="assets/hero/hero-1920.jpg"
+           alt="Vista aérea de Posada Mbareté con las habitaciones, el jardín y la pileta"
+           width="1920" height="1080"
+           fetchpriority="high" decoding="async">
+    </picture>
+    <div class="hero-scrim" aria-hidden="true"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-kicker">Paraje Capilla · Corrientes, Argentina</p>
+    <h1 class="hero-title">El lujo de estar cerca de los Esteros.</h1>
+    <p class="hero-lead">En un rinconcito de Corrientes, entre tacuarales, montes y lagunas, te esperamos para compartir lo lindo de nuestra tierra.</p>
+
+    <div class="hero-actions">
+      <button type="button" class="hero-btn hero-btn--primary" (click)="consultar.emit()">
+        Consultar disponibilidad
+      </button>
+      <a href="#esencia" class="hero-btn hero-btn--ghost">Descubrí Mbarete</a>
+    </div>
+  </div>
+</section>
